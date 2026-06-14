@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bombón - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+            <img src="imagenes/logo (2).png" alt="Logo">
+            <h1>Compañero Ideal</h1>
+        </a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html" class="activo">Mascotas</a></li>
+                <li><a href="guia.html">Guía</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="detalle-mascota">
+            <div class="detalle-imagen">
+                <img src="imagenes/bombon.png" alt="Foto de Bombón">
+                <span class="badge-urgente">🚨 Adopción urgente</span>
+                <button class="btn-fav-detalle" aria-label="Agregar a favoritos">♡</button>
+            </div>
+
+            <div class="detalle-info">
+                <h2>Bombón</h2>
+
+                <ul class="datos">
+                    <li>🐾 4 meses</li>
+                    <li>♂ Macho</li>
+                    <li>🦴 Pequeño</li>
+                </ul>
+
+                <p class="personalidad">💚 Tranquilo y mimoso</p>
+
+                <p class="descripcion">
+                    Bombón es un gatito muy tranquilo y mimoso. Le encanta acurrucarse en el sillón y recibir caricias por horas. Es ideal para hogares calmos y para personas que disfrutan de su compañía silenciosa.
+                </p>
+
+                <p class="descripcion">
+                    Aunque es tranquilo, también tiene su lado juguetón. Le gusta perseguir pelotitas y trepar a lugares altos para observar todo desde arriba. Se lleva muy bien con otros gatos.
+                </p>
+
+                <p class="descripcion">
+                    Bombón busca una familia que le dé el cariño que necesita y un hogar tranquilo donde pueda sentirse seguro y querido.
+                </p>
+
+                <div class="info-extra">
+                    <div class="info-item">
+                        <span class="info-icono">💉</span>
+                        <span class="info-texto"><strong>Vacunado</strong> y al día</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">✂️</span>
+                        <span class="info-texto"><strong>Castrado</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">📍</span>
+                        <span class="info-texto"><strong>Refugio:</strong> Bigotes, Palermo, CABA</span>
+                    </div>
+                </div>
+
+                <div class="botones-detalle">
+                    <a href="formularios.html" class="boton-adoptar">💚 Quiero adoptar a Bombón</a>
+                    <a href="mascotas.html" class="boton-volver">← Ver otras mascotas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const boton = document.getElementById('abrirMenu');
+        const nav = document.querySelector('nav');
+        const cerrar = document.getElementById('cerrarMenu');
+
+        if (boton && nav) {
+            boton.addEventListener('click', () => {
+                nav.classList.toggle('activo');
+            });
+        }
+
+        if (cerrar && nav) {
+            cerrar.addEventListener('click', () => {
+                nav.classList.remove('activo');
+            });
+        }
+
+        /* FAVORITO */
+        const btnFav = document.querySelector('.btn-fav-detalle');
+        if (btnFav) {
+            const favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+            if (favs.find(f => f.id === 'bombon')) {
+                btnFav.textContent = '♥';
+                btnFav.classList.add('activo');
+            }
+
+            btnFav.addEventListener('click', () => {
+                let favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+                if (btnFav.classList.contains('activo')) {
+                    btnFav.textContent = '♡';
+                    btnFav.classList.remove('activo');
+                    favs = favs.filter(f => f.id !== 'bombon');
+                } else {
+                    btnFav.textContent = '♥';
+                    btnFav.classList.add('activo');
+                    favs.push({
+                        id: 'bombon',
+                        nombre: 'Bombón',
+                        edad: '4 meses',
+                        imagen: 'imagenes/bombon.png',
+                        link: 'bombon.html'
+                    });
+                }
+                localStorage.setItem('favoritos', JSON.stringify(favs));
+            });
+        }
+    </script>
+</body>
+</html>

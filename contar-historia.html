@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contar mi Historia - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+       <a href="index.html" id="logo">
+    <img src="imagenes/logo (2).png" alt="Logo">
+    <h1>Compañero Ideal</h1>
+</a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html">Mascotas en Adopción</a></li>
+                <li><a href="guia.html">Guia para Adoptar</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contar-hero">
+            <p class="hero-emoji">📖</p>
+            <h2>Contá tu historia</h2>
+            <p>Inspirá a otros con tu experiencia de adopción 💚</p>
+        </section>
+
+        <section class="form-historia-section">
+            <form id="form-historia">
+                <div class="grupo">
+                    <h3>Sobre vos</h3>
+
+                    <label>Tu nombre *</label>
+                    <input type="text" name="nombre" required class="input">
+
+                    <label>Email *</label>
+                    <input type="email" name="email" required class="input">
+                </div>
+
+                <div class="grupo">
+                    <h3>Sobre tu mascota</h3>
+
+                    <label>Nombre de la mascota *</label>
+                    <input type="text" name="mascota" required class="input">
+
+                    <label>Tipo de mascota *</label>
+                    <select name="tipo" required class="input">
+                        <option value="">Elegí una opción</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                    </select>
+
+                    <label>¿Cuándo la adoptaste? *</label>
+                    <input type="month" name="fecha" required class="input">
+                </div>
+
+                <div class="grupo">
+                    <h3>Tu historia</h3>
+
+                    <label>Una frase que la describa *</label>
+                    <input type="text" name="frase" placeholder="Ej: Cambió mi vida para siempre" required class="input">
+
+                    <label>Contanos tu historia *</label>
+                    <textarea name="historia" rows="6" placeholder="Cómo la conociste, cómo se adaptó, qué te enseñó..." required class="input"></textarea>
+                </div>
+
+                <div class="grupo">
+                    <h3>Subí una foto 📸</h3>
+                    <p class="ayuda-texto">Compartí una foto con tu mascota (opcional)</p>
+
+                    <label class="upload-zona">
+                        <input type="file" name="foto" accept="image/*" id="input-foto" class="input-foto">
+                        <span class="upload-contenido">
+                            <span class="upload-icono">🖼️</span>
+                            <span class="upload-texto">Tocá para subir una foto</span>
+                            <span class="upload-archivo" id="nombre-archivo">Ningún archivo seleccionado</span>
+                        </span>
+                    </label>
+
+                    <div id="preview" class="preview-oculto"></div>
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" name="permiso" required>
+                    Autorizo que mi historia sea publicada en la web *
+                </label>
+
+                <button type="submit" class="boton-enviar">Compartir mi historia</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© 2026 Compañero Ideal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const boton = document.getElementById('abrirMenu');
+        const nav = document.querySelector('nav');
+
+        boton.addEventListener('click', () => {
+            nav.classList.toggle('activo');
+        });
+
+        const inputFoto = document.getElementById('input-foto');
+        const nombreArchivo = document.getElementById('nombre-archivo');
+        const preview = document.getElementById('preview');
+
+        inputFoto.addEventListener('change', (e) => {
+            const archivo = e.target.files[0];
+            if (archivo) {
+                nombreArchivo.textContent = archivo.name;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    preview.innerHTML = `<img src="${event.target.result}" alt="Preview">`;
+                    preview.classList.remove('preview-oculto');
+                };
+                reader.readAsDataURL(archivo);
+            }
+        });
+
+        const form = document.getElementById('form-historia');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            form.style.display = 'none';
+
+            const mensaje = document.createElement('div');
+            mensaje.className = 'mensaje-gracias';
+            mensaje.innerHTML = `
+                <p class="emoji-grande">💚</p>
+                <h3>¡Gracias por compartir tu historia!</h3>
+                <p>La revisaremos y la publicaremos pronto para inspirar a más personas.</p>
+                <a href="historias.html" class="boton-mascotas">Ver otras historias</a>
+            `;
+            document.querySelector('main').appendChild(mensaje);
+        });
+    </script>
+</body>
+</html>

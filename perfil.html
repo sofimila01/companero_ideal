@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+    <img src="imagenes/logo (2).png" alt="Logo">
+    <h1>Compañero Ideal</h1>
+</a>
+
+        <a href="perfil.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html">Mascotas en Adopción</a></li>
+                <li><a href="guia.html">Guia para Adoptar</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Tarjeta de perfil -->
+        <section class="perfil-header">
+            <div class="perfil-avatar">👤</div>
+            <h2>Hola, Sofía 👋</h2>
+            <p class="perfil-email">sofia01.milano@gmail.com</p>
+            <p class="perfil-fecha">Miembro desde junio 2026</p>
+        </section>
+
+        <!-- Stats del usuario -->
+        <section class="perfil-stats">
+            <div class="stat-item">
+                <p class="stat-numero">3</p>
+                <p class="stat-label">Favoritos</p>
+            </div>
+            <div class="stat-item">
+                <p class="stat-numero">1</p>
+                <p class="stat-label">Adopción en proceso</p>
+            </div>
+            <div class="stat-item">
+                <p class="stat-numero">$15.000</p>
+                <p class="stat-label">Donado</p>
+            </div>
+        </section>
+
+        <!-- Mis favoritos -->
+        <section class="seccion-perfil">
+            <h3>💚 Mis mascotas favoritas</h3>
+            <div class="favoritos-grid">
+                <article class="fav-card">
+                    <img src="imagenes/luna.png" alt="Luna">
+                    <h4>Luna</h4>
+                    <p>2 años · Golden</p>
+                    <a href="luna.html" class="btn-mini">Ver detalle</a>
+                </article>
+
+                <article class="fav-card">
+                    <img src="imagenes/bombon.jpg" alt="Bombón">
+                    <h4>Bombón</h4>
+                    <p>4 meses · Gato</p>
+                    <a href="#" class="btn-mini">Ver detalle</a>
+                </article>
+
+                <article class="fav-card">
+                    <img src="imagenes/toby.jpg" alt="Toby">
+                    <h4>Toby</h4>
+                    <p>3 años · Mestizo</p>
+                    <a href="#" class="btn-mini">Ver detalle</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Mi proceso de adopción -->
+        <section class="seccion-perfil">
+            <h3>📋 Mi proceso de adopción</h3>
+            <div class="proceso-estado">
+                <p class="proceso-mascota">Querés adoptar a: <strong>Luna 🐶</strong></p>
+                <div class="proceso-timeline">
+                    <div class="timeline-item completo">
+                        <span class="timeline-circulo">✓</span>
+                        <p>Formulario enviado</p>
+                    </div>
+                    <div class="timeline-item completo">
+                        <span class="timeline-circulo">✓</span>
+                        <p>En revisión</p>
+                    </div>
+                    <div class="timeline-item activo">
+                        <span class="timeline-circulo">3</span>
+                        <p>Esperando entrevista</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-circulo">4</span>
+                        <p>Adopción completada</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acciones -->
+        <section class="acciones-perfil">
+            <a href="mascotas.html" class="boton-perfil">Ver más mascotas</a>
+            <a href="cuenta.html" class="boton-perfil-secundario">Cerrar sesión</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© 2026 Compañero Ideal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<script>
+    /* ========== MENÚ HAMBURGUESA ========== */
+    const boton = document.getElementById('abrirMenu');
+    const nav = document.querySelector('nav');
+    const cerrar = document.getElementById('cerrarMenu');
+
+    if (boton && nav) {
+        boton.addEventListener('click', () => {
+            nav.classList.toggle('activo');
+        });
+    }
+
+    if (cerrar && nav) {
+        cerrar.addEventListener('click', () => {
+            nav.classList.remove('activo');
+        });
+    }
+
+    const favoritosContainer = document.querySelector('.favoritos-grid');
+    const favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+    
+    if (favoritosContainer) {
+        if (favs.length === 0) {
+            // Si no hay favoritos, mostrar mensaje
+            favoritosContainer.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 3em 1em; color: #888;">
+                    <p style="font-size: 1.1em; margin-bottom: 1em;">
+                        Todavía no agregaste favoritos 💔
+                    </p>
+                    <a href="mascotas.html" class="btn-mini">Ver mascotas</a>
+                </div>
+            `;
+        } else {
+            favoritosContainer.innerHTML = favs.map(f => `
+                <div class="fav-card" data-id="${f.id}">
+                    <img src="${f.imagen}" alt="${f.nombre}">
+                    <h4>${f.nombre}</h4>
+                    <p>${f.edad}</p>
+                    <a href="${f.link}" class="btn-mini">Ver perfil</a>
+                    <button class="btn-quitar-fav" 
+                            style="background:none; border:none; color:#d35454; cursor:pointer; font-size:0.85em; margin-top:0.5em;">
+                        ✕ Quitar
+                    </button>
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('.btn-quitar-fav').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.fav-card');
+                    const id = card.dataset.id;
+                    let favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+                    favs = favs.filter(f => f.id !== id);
+                    localStorage.setItem('favoritos', JSON.stringify(favs));
+                    location.reload();
+                });
+            });
+        }
+    }
+
+    const contadorFavs = document.querySelector('[data-stat="favoritos"]');
+    if (contadorFavs) {
+        contadorFavs.textContent = favs.length;
+    }
+</script>
+</body>
+</html>

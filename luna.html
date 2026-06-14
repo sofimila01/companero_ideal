@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Luna - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+            <img src="imagenes/logo (2).png" alt="Logo">
+            <h1>Compañero Ideal</h1>
+        </a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html" class="activo">Mascotas</a></li>
+                <li><a href="guia.html">Guía</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="detalle-mascota">
+            <div class="detalle-imagen">
+                <img src="imagenes/luna.png" alt="Foto de Luna">
+                <span class="badge-urgente">🚨 Adopción urgente</span>
+                <button class="btn-fav-detalle" aria-label="Agregar a favoritos">♡</button>
+            </div>
+
+            <div class="detalle-info">
+                <h2>Luna</h2>
+
+                <ul class="datos">
+                    <li>🐾 5 meses</li>
+                    <li>♀ Hembra</li>
+                    <li>🦴 Mediana</li>
+                </ul>
+
+                <p class="personalidad">💚 Cariñosa y juguetona</p>
+
+                <p class="descripcion">
+                    Luna es una perra muy cariñosa y juguetona. Disfruta mucho de la compañía con las personas. Tiene un carácter tranquilo. Le gusta socializar con diferentes personas y sobre todo con perros. Es muy juguetona, pero también sabe relajarse y acompañar en momentos tranquilos.
+                </p>
+
+                <p class="descripcion">
+                    Luna está esperando una segunda oportunidad para encontrar un hogar donde la cuiden, y la llenen de amor como ella merece.
+                </p>
+
+                <div class="info-extra">
+                    <div class="info-item">
+                        <span class="info-icono">💉</span>
+                        <span class="info-texto"><strong>Vacunada</strong> y al día</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">📍</span>
+                        <span class="info-texto"><strong>Refugio:</strong> Patitas, CABA</span>
+                    </div>
+                </div>
+
+                <div class="botones-detalle">
+                    <a href="formularios.html" class="boton-adoptar">💚 Quiero adoptar a Luna</a>
+                    <a href="mascotas.html" class="boton-volver">← Ver otras mascotas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const boton = document.getElementById('abrirMenu');
+        const nav = document.querySelector('nav');
+        const cerrar = document.getElementById('cerrarMenu');
+
+        if (boton && nav) {
+            boton.addEventListener('click', () => {
+                nav.classList.toggle('activo');
+            });
+        }
+
+        if (cerrar && nav) {
+            cerrar.addEventListener('click', () => {
+                nav.classList.remove('activo');
+            });
+        }
+
+        /* FAVORITO */
+        const btnFav = document.querySelector('.btn-fav-detalle');
+        if (btnFav) {
+            const favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+            if (favs.find(f => f.id === 'luna')) {
+                btnFav.textContent = '♥';
+                btnFav.classList.add('activo');
+            }
+
+            btnFav.addEventListener('click', () => {
+                let favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+                if (btnFav.classList.contains('activo')) {
+                    btnFav.textContent = '♡';
+                    btnFav.classList.remove('activo');
+                    favs = favs.filter(f => f.id !== 'luna');
+                } else {
+                    btnFav.textContent = '♥';
+                    btnFav.classList.add('activo');
+                    favs.push({
+                        id: 'luna',
+                        nombre: 'Luna',
+                        edad: '5 meses',
+                        imagen: 'imagenes/luna.png',
+                        link: 'luna.html'
+                    });
+                }
+                localStorage.setItem('favoritos', JSON.stringify(favs));
+            });
+        }
+    </script>
+</body>
+</html>

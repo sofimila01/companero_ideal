@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía para Adoptar - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <img src="imagenes/logo (2).png" alt="Logo">
+            <h1>Compañero Ideal</h1>
+        </div>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+    <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mascotas.html">Mascotas</a></li>
+        <li><a href="guia.html" class="activo">Guía</a></li>
+        <li><a href="refugios.html">Refugios</a></li>
+        <li><a href="donaciones.html">Donaciones</a></li>
+        <li><a href="historias.html">Historias</a></li>
+        <li><a href="formularios.html">Formulario</a></li>
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <section class="guia-hero">
+            <h2>¿Listo para adoptar?</h2>
+            <p>Te ayudamos a descubrirlo en 1 minuto 🐾</p>
+        </section>
+
+<section class="test-adoptar">
+    <div class="seccion-titulo">
+        <span class="overline">━━━ Test rápido ━━━</span>
+        <h3>¿Estás listo para adoptar?</h3>
+        <p class="subtitulo-seccion">Marcá las que apliquen y descubrí tu resultado</p>
+    </div>
+
+    <div class="test-card">
+        <!-- Barra de progreso -->
+        <div class="progreso-container">
+            <div class="progreso-info">
+                <span class="progreso-label">
+                    <span id="contador-progreso">0</span> de 5 listas
+                </span>
+                <span class="progreso-porcentaje" id="porcentaje-progreso">0%</span>
+            </div>
+            <div class="progreso-barra">
+                <div class="progreso-relleno" id="progreso-relleno"></div>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <label class="check-item">
+                <input type="checkbox" class="check">
+                <span class="check-icono">⏰</span>
+                <span class="check-texto">Tengo tiempo todos los días para mi mascota</span>
+                <span class="check-marca">✓</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="check">
+                <span class="check-icono">💰</span>
+                <span class="check-texto">Puedo cubrir gastos de comida y veterinario</span>
+                <span class="check-marca">✓</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="check">
+                <span class="check-icono">🏠</span>
+                <span class="check-texto">Mi hogar es seguro para una mascota</span>
+                <span class="check-marca">✓</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="check">
+                <span class="check-icono">❤️</span>
+                <span class="check-texto">Estoy listo para un compromiso de por vida</span>
+                <span class="check-marca">✓</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="check">
+                <span class="check-icono">👨‍👩‍👧</span>
+                <span class="check-texto">Mi familia está de acuerdo con la adopción</span>
+                <span class="check-marca">✓</span>
+            </label>
+        </div>
+
+        <div id="resultado-test" class="resultado-oculto">
+            <div class="resultado-emoji" id="resultado-emoji"></div>
+            <h4 id="resultado-titulo"></h4>
+            <p id="resultado-texto"></p>
+        </div>
+    </div>
+</section>
+
+<section class="proceso-visual">
+    <div class="seccion-titulo">
+        <span class="overline">━━━ 4 pasos simples ━━━</span>
+        <h3>El camino a la adopción</h3>
+        <p class="subtitulo-seccion">Te acompañamos en cada paso para que sea fácil 💚</p>
+    </div>
+
+    <div class="pasos-visuales">
+        <article class="paso-visual">
+            <span class="paso-numero">01</span>
+            <div class="paso-circulo">🔍</div>
+            <h4>Buscá</h4>
+            <p>Explorá las mascotas disponibles y encontrá a tu compañero ideal</p>
+        </article>
+
+        <div class="paso-flecha">→</div>
+
+        <article class="paso-visual">
+            <span class="paso-numero">02</span>
+            <div class="paso-circulo">📝</div>
+            <h4>Postulate</h4>
+            <p>Completá el formulario contándonos sobre vos y tu hogar</p>
+        </article>
+
+        <div class="paso-flecha">→</div>
+
+        <article class="paso-visual">
+            <span class="paso-numero">03</span>
+            <div class="paso-circulo">🤝</div>
+            <h4>Conocelo</h4>
+            <p>Coordinamos un encuentro para que se conozcan en persona</p>
+        </article>
+
+        <div class="paso-flecha">→</div>
+
+        <article class="paso-visual">
+            <span class="paso-numero">04</span>
+            <div class="paso-circulo">🏡</div>
+            <h4>¡A casa!</h4>
+            <p>Llevátelo y empezá una nueva historia juntos</p>
+        </article>
+    </div>
+</section>
+
+        <section class="dato-curioso">
+            <p class="emoji-grande">💡</p>
+            <h3>¿Sabías que...?</h3>
+            <p>Los perros y gatos adoptados son tan amorosos como cualquier otro. ¡Solo necesitan una oportunidad!</p>
+        </section>
+
+        <section class="cta-guia">
+    
+    <div class="cta-contenido">
+        <span class="cta-overline">━━━ Tu compañero te espera ━━━</span>
+        <h3>¿Estás listo para cambiar una vida?</h3>
+        <p class="cta-subtitulo">Cientos de mascotas esperan un hogar lleno de amor 💚</p>
+
+        <div class="cta-stats-mini">
+            <div class="stat-mini">
+                <span class="stat-num">+500</span>
+                <span class="stat-text">Adopciones</span>
+            </div>
+            <div class="stat-mini">
+                <span class="stat-num">+20</span>
+                <span class="stat-text">Refugios</span>
+            </div>
+            <div class="stat-mini">
+                <span class="stat-num">100%</span>
+                <span class="stat-text">Amor</span>
+            </div>
+        </div>
+
+        <div class="cta-botones">
+            <a href="mascotas.html" class="boton-cta">🐾 Quiero conocer mascotas</a>
+            <a href="formularios.html" class="boton-cta-borde">📝 Empezar formulario</a>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© 2026 Compañero Ideal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<script>
+    /* ========== MENÚ HAMBURGUESA ========== */
+    const boton = document.getElementById('abrirMenu');
+    const nav = document.querySelector('nav');
+    const cerrar = document.getElementById('cerrarMenu');
+
+    if (boton && nav) {
+        boton.addEventListener('click', () => {
+            nav.classList.toggle('activo');
+        });
+    }
+
+    if (cerrar && nav) {
+        cerrar.addEventListener('click', () => {
+            nav.classList.remove('activo');
+        });
+    }
+
+    const checks = document.querySelectorAll('.check');
+    const resultado = document.getElementById('resultado-test');
+    const tituloRes = document.getElementById('resultado-titulo');
+    const textoRes = document.getElementById('resultado-texto');
+    const emojiRes = document.getElementById('resultado-emoji');
+    const contadorProgreso = document.getElementById('contador-progreso');
+    const porcentajeProgreso = document.getElementById('porcentaje-progreso');
+    const progresoRelleno = document.getElementById('progreso-relleno');
+
+    checks.forEach(check => {
+        check.addEventListener('change', () => {
+            const marcados = document.querySelectorAll('.check:checked').length;
+            const total = checks.length;
+            const porcentaje = Math.round((marcados / total) * 100);
+
+            console.log('Marcados:', marcados, 'Porcentaje:', porcentaje);
+
+            if (contadorProgreso) contadorProgreso.textContent = marcados;
+            if (porcentajeProgreso) porcentajeProgreso.textContent = porcentaje + '%';
+            if (progresoRelleno) progresoRelleno.style.width = porcentaje + '%';
+
+            // Mostrar resultado
+            if (marcados === 0) {
+                resultado.classList.add('resultado-oculto');
+                return;
+            }
+
+            resultado.classList.remove('resultado-oculto');
+
+            if (marcados === 5) {
+                emojiRes.textContent = '🎉';
+                tituloRes.textContent = '¡Estás 100% listo!';
+                textoRes.textContent = 'Tenés todo para ser un excelente adoptante. ¡Andá a conocer las mascotas!';
+                resultado.style.backgroundColor = '#e8f0e3';
+            } else if (marcados >= 3) {
+                emojiRes.textContent = '💚';
+                tituloRes.textContent = '¡Vas muy bien!';
+                textoRes.textContent = 'Tenés varios puntos a favor. Considerá los demás antes de adoptar.';
+                resultado.style.backgroundColor = '#fff8e1';
+            } else {
+                emojiRes.textContent = '🤔';
+                tituloRes.textContent = 'Tenelo en cuenta';
+                textoRes.textContent = 'Adoptar es un gran compromiso. Pensalo bien y volvé cuando estés listo.';
+                resultado.style.backgroundColor = '#ffe0e0';
+            }
+        });
+    });
+</script>
+</body>
+</html>

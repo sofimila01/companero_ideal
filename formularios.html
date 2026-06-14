@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Adopción - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <link href="css/formulario.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+    <img src="imagenes/logo (2).png" alt="Logo">
+    <h1>Compañero Ideal</h1>
+</a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+    <nav>
+    <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mascotas.html">Mascotas</a></li>
+        <li><a href="guia.html">Guía</a></li>
+        <li><a href="refugios.html">Refugios</a></li>
+        <li><a href="donaciones.html">Donaciones</a></li>
+        <li><a href="historias.html">Historias</a></li>
+        <li><a href="formularios.html" class="activo">Formulario</a></li>
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <h2>Formulario de Adopción</h2>
+        <p class="intro">Completá los datos y nos pondremos en contacto con vos para coordinar la adopción.</p>
+
+        <form id="form-adopcion">
+            <div class="grupo">
+                <h3>Datos personales</h3>
+
+                <label>Nombre completo *</label>
+                <input type="text" name="nombre" required class="input">
+
+                <label>Edad *</label>
+                <input type="number" name="edad" required class="input">
+
+                <label>Email *</label>
+                <input type="email" name="email" required class="input">
+
+                <label>Teléfono *</label>
+                <input type="tel" name="telefono" required class="input">
+            </div>
+
+            <div class="grupo">
+                <h3>Sobre tu hogar</h3>
+
+                <label>Tipo de vivienda *</label>
+                <select name="tipo-vivienda" required class="input">
+                    <option value="">Elegí una opción</option>
+                    <option value="casa">Casa</option>
+                    <option value="departamento">Departamento</option>
+                    <option value="ph">PH</option>
+                </select>
+
+                <label>¿Tenés patio o balcón? *</label>
+                <div class="opciones-radio">
+                    <label class="radio">
+                        <input type="radio" name="patio" value="si" required>
+                        Sí
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="patio" value="no">
+                        No
+                    </label>
+                </div>
+
+                <label>¿Ya tenés otras mascotas?</label>
+                <div class="opciones-radio">
+                    <label class="radio">
+                        <input type="radio" name="otras-mascotas" value="si">
+                        Sí
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="otras-mascotas" value="no">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <div class="grupo">
+                <h3>Sobre la adopción</h3>
+
+                <label>¿Qué mascota te gustaría adoptar?</label>
+                <select name="mascota" class="input">
+                    <option value="">Elegí una opción</option>
+                    <option value="luna">Luna</option>
+                    <option value="toby">Toby</option>
+                    <option value="bombon">Bombón</option>
+                    <option value="max">Max</option>
+                    <option value="indistinto">Aún no me decidí</option>
+                </select>
+
+                <label>¿Por qué querés adoptar? *</label>
+                <textarea name="motivo" rows="4" required class="input"></textarea>
+
+                <label class="checkbox">
+                    <input type="checkbox" name="terminos" required>
+                    Acepto los términos y condiciones de adopción responsable *
+                </label>
+            </div>
+
+            <button type="submit" class="boton-enviar">Enviar formulario</button>
+        </form>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© 2026 Compañero Ideal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<script>
+  const boton = document.getElementById('abrirMenu');
+    const nav = document.querySelector('nav');
+    const cerrar = document.getElementById('cerrarMenu');
+
+    boton.addEventListener('click', () => {
+        nav.classList.toggle('activo');
+    });
+
+    cerrar.addEventListener('click', () => {
+        nav.classList.remove('activo');
+    });
+
+    const form = document.getElementById('form-adopcion');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        form.style.display = 'none';
+        
+        // Crear mensaje bonito con botón
+        const mensaje = document.createElement('div');
+        mensaje.className = 'mensaje-gracias';
+        mensaje.innerHTML = `
+            <p class="emoji-grande">🐾</p>
+            <h3>¡Gracias por completar el formulario!</h3>
+            <p>Ahora elegí a tu compañero ideal</p>
+            <a href="mascotas.html" class="boton-mascotas">Ver mascotas</a>
+        `;
+        document.querySelector('main').appendChild(mensaje);
+    });
+</script>
+</body>
+</html>

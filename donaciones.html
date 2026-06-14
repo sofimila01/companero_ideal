@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Donaciones - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <link href="css/donaciones.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+            <img src="imagenes/logo (2).png" alt="Logo">
+            <h1>Compañero Ideal</h1>
+        </a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html">Mascotas</a></li>
+                <li><a href="guia.html">Guía</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html" class="activo">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="donaciones-hero">
+            <div class="donaciones-hero-contenido">
+                <span class="hero-overline">━━━ Tu aporte hace la diferencia ━━━</span>
+                <h2>Donar es <em>cambiar vidas</em></h2>
+                <p>Cada peso ayuda a alimentar, curar y proteger a una mascota que lo necesita</p>
+            </div>
+        </section>
+
+        <!-- CARDS DONAR -->
+        <section class="opciones-donar">
+            <article class="card-donar">
+                <div class="card-donar-imagen">
+                    <img src="imagenes/donaciones perros.png" alt="Ayuda a los perros">
+                    <span class="card-donar-badge">🐶 Perros</span>
+                </div>
+                <div class="card-donar-info">
+                    <h3>Ayuda a los perros</h3>
+                    <p>Tu donación cubre comida, vacunas, atención veterinaria y refugio temporal.</p>
+                    <a href="#montos" class="boton-donar">Donar ahora 💚</a>
+                </div>
+            </article>
+
+            <article class="card-donar">
+                <div class="card-donar-imagen">
+                    <img src="imagenes/donaciones gatos.png" alt="Ayuda a los gatos">
+                    <span class="card-donar-badge">🐱 Gatos</span>
+                </div>
+                <div class="card-donar-info">
+                    <h3>Ayuda a los gatos</h3>
+                    <p>Cuidamos gatos rescatados con cariño, comida y atención veterinaria diaria.</p>
+                    <a href="#montos" class="boton-donar">Donar ahora 💚</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="donacion-impacto">
+    <div class="seccion-titulo">
+        <span class="overline">━━━ Transparencia ━━━</span>
+        <h3>¿A qué va tu donación?</h3>
+        <p class="subtitulo-seccion">Cada peso está bien invertido en quienes lo necesitan 💚</p>
+    </div>
+
+    <div class="impacto-grid">    <!-- ← AGREGAR ESTE DIV -->
+        <article class="impacto-card">
+            <div class="impacto-circulo">🍖</div>
+            <h4>Alimento</h4>
+            <p>Comida balanceada para perros y gatos rescatados</p>
+        </article>
+
+        <article class="impacto-card">
+            <div class="impacto-circulo">💊</div>
+            <h4>Veterinaria</h4>
+            <p>Vacunas, controles y atención médica</p>
+        </article>
+
+        <article class="impacto-card">
+            <div class="impacto-circulo">🏠</div>
+            <h4>Refugio</h4>
+            <p>Mantenimiento de instalaciones seguras y cálidas</p>
+        </article>
+
+        <article class="impacto-card">
+            <div class="impacto-circulo">🐾</div>
+            <h4>Rescate</h4>
+            <p>Operativos de rescate de animales en situación de calle</p>
+        </article>
+    </div>                        <!-- ← CERRAR ESTE DIV -->
+</section>
+
+        <!-- MONTOS -->
+        <section class="montos" id="montos">
+            <div class="seccion-titulo">
+                <span class="overline">━━━ Hacelo realidad ━━━</span>
+                <h3>Elegí un monto</h3>
+                <p class="subtitulo-seccion">Cada cantidad ayuda. Vos elegís cuánto 💚</p>
+            </div>
+
+            <div class="opciones-montos">
+                <button class="monto" data-monto="5000">
+                    <span class="monto-cantidad">$5.000</span>
+                </button>
+                <button class="monto" data-monto="10000">
+                    <span class="monto-cantidad">$10.000</span>
+
+                </button>
+                <button class="monto" data-monto="20000">
+                    <span class="monto-cantidad">$20.000</span>
+                </button>
+            </div>
+
+            <div class="monto-personalizado">
+                <label for="monto-libre">¿Querés donar otro monto?</label>
+                <div class="input-monto">
+                    <span>$</span>
+                    <input type="number" id="monto-libre" placeholder="Escribí el monto" min="100">
+                </div>
+            </div>
+
+            <a href="#" class="boton-donar-grande">Donar ahora 💚</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ========== MENÚ HAMBURGUESA ========== */
+        const boton = document.getElementById('abrirMenu');
+        const nav = document.querySelector('nav');
+        const cerrar = document.getElementById('cerrarMenu');
+
+        if (boton && nav) {
+            boton.addEventListener('click', () => {
+                nav.classList.toggle('activo');
+            });
+        }
+
+        if (cerrar && nav) {
+            cerrar.addEventListener('click', () => {
+                nav.classList.remove('activo');
+            });
+        }
+
+        /* ========== SELECTOR DE MONTO ========== */
+        const botonesMonto = document.querySelectorAll('.monto');
+        const inputMonto = document.getElementById('monto-libre');
+
+        botonesMonto.forEach(btn => {
+            btn.addEventListener('click', () => {
+                botonesMonto.forEach(b => b.classList.remove('seleccionado'));
+                btn.classList.add('seleccionado');
+                if (inputMonto) inputMonto.value = btn.dataset.monto;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mascotas en Adopción - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+    <img src="imagenes/logo (2).png" alt="Logo">
+    <h1>Compañero Ideal</h1>
+</a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+    <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mascotas.html" class="activo">Mascotas</a></li>
+        <li><a href="guia.html">Guía</a></li>
+        <li><a href="refugios.html">Refugios</a></li>
+        <li><a href="donaciones.html">Donaciones</a></li>
+        <li><a href="historias.html">Historias</a></li>
+        <li><a href="formularios.html">Formulario</a></li>
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <section class="seccion-titulo">
+            <span class="overline">━━━ Conocelas a todas ━━━</span>
+            <h2>Mascotas en Adopción</h2>
+            <p class="subtitulo-seccion">Cada una con su historia, esperando un hogar 💚</p>
+        </section>
+
+        <div class="filtros-mascotas">
+            <button class="filtro-btn activo" data-filtro="todos">🐾 Todos <span class="count">9</span></button>
+            <button class="filtro-btn" data-filtro="perro">🐶 Perros <span class="count">5</span></button>
+            <button class="filtro-btn" data-filtro="gato">🐱 Gatos <span class="count">4</span></button>
+        </div>
+
+<section class="grilla-mascotas">
+    <article class="mascota-card" data-tipo="perro"
+             data-id="luna" data-nombre="Luna" data-edad="5 meses"
+             data-imagen="imagenes/luna.png" data-link="luna.html">
+        <span class="badge-tipo">🐶 Perro</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/luna.png" alt="Foto de Luna">
+        </div>
+        <div class="mascota-info">
+            <h3>Luna</h3>
+            <p class="edad">📅 5 meses</p>
+            <a href="luna.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+    <article class="mascota-card" data-tipo="gato"
+             data-id="bombon" data-nombre="Bombón" data-edad="4 meses"
+             data-imagen="imagenes/bombon.png" data-link="bombon.html">
+        <span class="badge-tipo">🐱 Gato</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/bombon.png" alt="Foto de Bombón">
+        </div>
+        <div class="mascota-info">
+            <h3>Bombón</h3>
+            <p class="edad">📅 4 meses</p>
+            <a href="bombon.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+<article class="mascota-card" data-tipo="gato"
+             data-id="bombon" data-nombre="Luca" data-edad="2 meses"
+             data-imagen="imagenes/bombon.png" data-link="bombon.html">
+        <span class="badge-tipo">🐱 Gato</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/Luca.png" alt="Foto de Bombón">
+        </div>
+        <div class="mascota-info">
+            <h3>Luca</h3>
+            <p class="edad">📅 2 meses</p>
+            <a href="Luca.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+
+
+    <article class="mascota-card" data-tipo="gato"
+             data-id="blue" data-nombre="Blue" data-edad="4 meses"
+             data-imagen="imagenes/blue.png" data-link="blue.html">
+        <span class="badge-tipo">🐱 Gato</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/blue.png" alt="Foto de Blue">
+        </div>
+        <div class="mascota-info">
+            <h3>Blue</h3>
+            <p class="edad">📅 4 meses</p>
+            <a href="blue.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+    <article class="mascota-card" data-tipo="perro"
+             data-id="bono" data-nombre="Bono" data-edad="3 años"
+             data-imagen="imagenes/bono.png" data-link="bono.html">
+        <span class="badge-tipo">🐶 Perro</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/bono.png" alt="Foto de Bono">
+        </div>
+        <div class="mascota-info">
+            <h3>Bono</h3>
+            <p class="edad">📅 3 años</p>
+            <a href="bono.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+    <article class="mascota-card" data-tipo="perro"
+             data-id="toby" data-nombre="Toby" data-edad="1 año"
+             data-imagen="imagenes/toby.png" data-link="toby.html">
+        <span class="badge-tipo">🐶 Perro</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/toby.png" alt="Foto de Toby">
+        </div>
+        <div class="mascota-info">
+            <h3>Toby</h3>
+            <p class="edad">📅 1 año</p>
+            <a href="toby.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+    <article class="mascota-card" data-tipo="perro"
+             data-id="max" data-nombre="Max" data-edad="4 meses"
+             data-imagen="imagenes/MAX.png" data-link="max.html">
+        <span class="badge-tipo">🐶 Perro</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/MAX.png" alt="Foto de Max">
+        </div>
+        <div class="mascota-info">
+            <h3>Max</h3>
+            <p class="edad">📅 4 meses</p>
+            <a href="max.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+    <article class="mascota-card" data-tipo="gato"
+             data-id="simon" data-nombre="Simón" data-edad="4 meses"
+             data-imagen="imagenes/simon.png" data-link="simon.html">
+        <span class="badge-tipo">🐱 Gato</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/simon.png" alt="Foto de Simón">
+        </div>
+        <div class="mascota-info">
+            <h3>Simón</h3>
+            <p class="edad">📅 4 meses</p>
+            <a href="simon.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+
+    <article class="mascota-card" data-tipo="perro"
+             data-id="paco" data-nombre="Paco" data-edad="5 meses"
+             data-imagen="imagenes/paco.png" data-link="paco.html">
+        <span class="badge-tipo">🐶 Perro</span>
+        <button class="btn-fav-card" aria-label="Favorito">♡</button>
+        <div class="mascota-img">
+            <img src="imagenes/paco.png" alt="Foto de Paco">
+        </div>
+        <div class="mascota-info">
+            <h3>Paco</h3>
+            <p class="edad">📅 5 meses</p>
+            <a href="paco.html" class="btn-ver-detalle">Conocer su historia</a>
+        </div>
+    </article>
+</section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    /* ========== MENÚ HAMBURGUESA ========== */
+    const boton = document.getElementById('abrirMenu');
+    const nav = document.querySelector('nav');
+    const cerrar = document.getElementById('cerrarMenu');
+
+    if (boton && nav) {
+        boton.addEventListener('click', () => {
+            nav.classList.toggle('activo');
+        });
+    }
+
+    if (cerrar && nav) {
+        cerrar.addEventListener('click', () => {
+            nav.classList.remove('activo');
+        });
+    }
+
+    /* ========== FILTROS (Todos / Perros / Gatos) ========== */
+    const filtros = document.querySelectorAll('.filtro-btn');
+    const mascotas = document.querySelectorAll('.mascota-card');
+
+    filtros.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filtros.forEach(f => f.classList.remove('activo'));
+            btn.classList.add('activo');
+            const filtro = btn.dataset.filtro;
+
+            mascotas.forEach(mascota => {
+                if (filtro === 'todos' || mascota.dataset.tipo === filtro) {
+                    mascota.classList.remove('oculto');
+                } else {
+                    mascota.classList.add('oculto');
+                }
+            });
+        });
+    });
+
+    /* ========== FAVORITOS (con localStorage) ========== */
+    function obtenerFavoritos() {
+        const favs = localStorage.getItem('favoritos');
+        return favs ? JSON.parse(favs) : [];
+    }
+
+    function guardarFavoritos(favs) {
+        localStorage.setItem('favoritos', JSON.stringify(favs));
+    }
+
+    // Al cargar, marcar corazones de los que ya son favoritos
+    function inicializarCorazones() {
+        const favs = obtenerFavoritos();
+        document.querySelectorAll('.btn-fav-card').forEach(btn => {
+            const card = btn.closest('[data-id]');
+            if (!card) return;
+            
+            if (favs.find(f => f.id === card.dataset.id)) {
+                btn.textContent = '♥';
+                btn.classList.add('activo');
+            }
+        });
+    }
+
+    // Click en el corazón
+    document.querySelectorAll('.btn-fav-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('[data-id]');
+            if (!card) return;
+            
+            let favs = obtenerFavoritos();
+            const id = card.dataset.id;
+            
+            if (btn.classList.contains('activo')) {
+                btn.textContent = '♡';
+                btn.classList.remove('activo');
+                favs = favs.filter(f => f.id !== id);
+            } else {
+                btn.textContent = '♥';
+                btn.classList.add('activo');
+                favs.push({
+                    id: card.dataset.id,
+                    nombre: card.dataset.nombre,
+                    edad: card.dataset.edad,
+                    imagen: card.dataset.imagen,
+                    link: card.dataset.link
+                });
+            }
+            
+            guardarFavoritos(favs);
+        });
+    });
+
+    inicializarCorazones();
+</script>
+
+
+</body>
+</html>

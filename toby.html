@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Toby - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+            <img src="imagenes/logo (2).png" alt="Logo">
+            <h1>Compañero Ideal</h1>
+        </a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html" class="activo">Mascotas</a></li>
+                <li><a href="guia.html">Guía</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="detalle-mascota">
+            <div class="detalle-imagen">
+                <img src="imagenes/toby.png" alt="Foto de Toby">
+                <button class="btn-fav-detalle" aria-label="Agregar a favoritos">♡</button>
+            </div>
+
+            <div class="detalle-info">
+                <h2>Toby</h2>
+
+                <ul class="datos">
+                    <li>🐾 1 año</li>
+                    <li>♂ Macho</li>
+                    <li>🦴 Mediano</li>
+                </ul>
+
+                <p class="personalidad">💚 Inteligente y juguetón</p>
+
+                <p class="descripcion">
+                    Toby es un perro joven, súper inteligente y lleno de energía. Aprende rápido y le encanta jugar a buscar la pelota. Es de esos perros que te miran a los ojos como si entendieran cada palabra que les decís.
+                </p>
+
+                <p class="descripcion">
+                    Es muy sociable con personas y se lleva bien con otros perros. Le gusta correr en lugares abiertos, así que disfrutaría mucho de una casa con patio o de paseos largos al parque. También es cariñoso y disfruta de los mimos cuando llega el momento de descansar.
+                </p>
+
+                <p class="descripcion">
+                    Toby busca una familia activa que pueda darle estímulos diarios y mucho amor. Sería un excelente compañero para alguien que tenga ganas de tener un perro inteligente y leal.
+                </p>
+
+                <div class="info-extra">
+                    <div class="info-item">
+                        <span class="info-icono">💉</span>
+                        <span class="info-texto"><strong>Vacunado</strong> y al día</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">✂️</span>
+                        <span class="info-texto"><strong>Castrado</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">📍</span>
+                        <span class="info-texto"><strong>Refugio:</strong> Huellitas, San Isidro, BsAs</span>
+                    </div>
+                </div>
+
+                <div class="botones-detalle">
+                    <a href="formularios.html" class="boton-adoptar">💚 Quiero adoptar a Toby</a>
+                    <a href="mascotas.html" class="boton-volver">← Ver otras mascotas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const boton = document.getElementById('abrirMenu');
+        const nav = document.querySelector('nav');
+        const cerrar = document.getElementById('cerrarMenu');
+
+        if (boton && nav) {
+            boton.addEventListener('click', () => {
+                nav.classList.toggle('activo');
+            });
+        }
+
+        if (cerrar && nav) {
+            cerrar.addEventListener('click', () => {
+                nav.classList.remove('activo');
+            });
+        }
+
+        /* FAVORITO */
+        const btnFav = document.querySelector('.btn-fav-detalle');
+        if (btnFav) {
+            const favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+            if (favs.find(f => f.id === 'toby')) {
+                btnFav.textContent = '♥';
+                btnFav.classList.add('activo');
+            }
+
+            btnFav.addEventListener('click', () => {
+                let favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+                if (btnFav.classList.contains('activo')) {
+                    btnFav.textContent = '♡';
+                    btnFav.classList.remove('activo');
+                    favs = favs.filter(f => f.id !== 'toby');
+                } else {
+                    btnFav.textContent = '♥';
+                    btnFav.classList.add('activo');
+                    favs.push({
+                        id: 'toby',
+                        nombre: 'Toby',
+                        edad: '1 año',
+                        imagen: 'imagenes/toby.png',
+                        link: 'toby.html'
+                    });
+                }
+                localStorage.setItem('favoritos', JSON.stringify(favs));
+            });
+        }
+    </script>
+</body>
+</html>

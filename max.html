@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Max - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+            <img src="imagenes/logo (2).png" alt="Logo">
+            <h1>Compañero Ideal</h1>
+        </a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+            <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mascotas.html" class="activo">Mascotas</a></li>
+                <li><a href="guia.html">Guía</a></li>
+                <li><a href="refugios.html">Refugios</a></li>
+                <li><a href="donaciones.html">Donaciones</a></li>
+                <li><a href="historias.html">Historias</a></li>
+                <li><a href="formularios.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="detalle-mascota">
+            <div class="detalle-imagen">
+                <img src="imagenes/MAX.png" alt="Foto de Max">
+                <button class="btn-fav-detalle" aria-label="Agregar a favoritos">♡</button>
+            </div>
+
+            <div class="detalle-info">
+                <h2>Max</h2>
+
+                <ul class="datos">
+                    <li>🐾 4 meses</li>
+                    <li>♂ Macho</li>
+                    <li>🦴 Mediano</li>
+                </ul>
+
+                <p class="personalidad">💚 Cariñoso y sociable</p>
+
+                <p class="descripcion">
+                    Max es un cachorro adorable lleno de ternura y alegría. Tiene una mirada dulce y una sonrisa contagiosa que enamora a cualquiera. Es súper sociable y se acerca a las personas con la cola moviéndose sin parar.
+                </p>
+
+                <p class="descripcion">
+                    Le encanta jugar con pelotas, correr en el pasto y darse panza arriba para que le hagan mimos. Aún está aprendiendo a comportarse, pero es muy inteligente y aprende rápido. Se lleva bien con otros perros y disfruta mucho de la compañía.
+                </p>
+
+                <p class="descripcion">
+                    Max busca una familia que tenga ganas de acompañarlo en su crecimiento y que le pueda dedicar tiempo. Va a ser un perro grande y precioso, y va a devolver con creces todo el amor que reciba.
+                </p>
+
+                <div class="info-extra">
+                    <div class="info-item">
+                        <span class="info-icono">💉</span>
+                        <span class="info-texto"><strong>Primera vacuna</strong> aplicada</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">🩺</span>
+                        <span class="info-texto"><strong>Desparasitado</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icono">📍</span>
+                        <span class="info-texto"><strong>Refugio:</strong> Patitas, Caballito, CABA</span>
+                    </div>
+                </div>
+
+                <div class="botones-detalle">
+                    <a href="formularios.html" class="boton-adoptar">💚 Quiero adoptar a Max</a>
+                    <a href="mascotas.html" class="boton-volver">← Ver otras mascotas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const boton = document.getElementById('abrirMenu');
+        const nav = document.querySelector('nav');
+        const cerrar = document.getElementById('cerrarMenu');
+
+        if (boton && nav) {
+            boton.addEventListener('click', () => {
+                nav.classList.toggle('activo');
+            });
+        }
+
+        if (cerrar && nav) {
+            cerrar.addEventListener('click', () => {
+                nav.classList.remove('activo');
+            });
+        }
+
+        /* FAVORITO */
+        const btnFav = document.querySelector('.btn-fav-detalle');
+        if (btnFav) {
+            const favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+            if (favs.find(f => f.id === 'max')) {
+                btnFav.textContent = '♥';
+                btnFav.classList.add('activo');
+            }
+
+            btnFav.addEventListener('click', () => {
+                let favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+                if (btnFav.classList.contains('activo')) {
+                    btnFav.textContent = '♡';
+                    btnFav.classList.remove('activo');
+                    favs = favs.filter(f => f.id !== 'max');
+                } else {
+                    btnFav.textContent = '♥';
+                    btnFav.classList.add('activo');
+                    favs.push({
+                        id: 'max',
+                        nombre: 'Max',
+                        edad: '4 meses',
+                        imagen: 'imagenes/MAX.png',
+                        link: 'max.html'
+                    });
+                }
+                localStorage.setItem('favoritos', JSON.stringify(favs));
+            });
+        }
+    </script>
+</body>
+</html>

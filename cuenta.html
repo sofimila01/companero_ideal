@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Cuenta - Compañero Ideal</title>
+    <link href="css/estilos.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+    <header>
+        <a href="index.html" id="logo">
+    <img src="imagenes/logo (2).png" alt="Logo">
+    <h1>Compañero Ideal</h1>
+</a>
+
+        <a href="cuenta.html" class="btn-cuenta">👤</a>
+
+        <button id="abrirMenu">☰</button>
+
+        <nav>
+    <button id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+    <ul>
+        <li><a href="index.html" class="activo">Inicio</a></li>
+        <li><a href="mascotas.html">Mascotas</a></li>
+        <li><a href="guia.html">Guía</a></li>
+        <li><a href="refugios.html">Refugios</a></li>
+        <li><a href="donaciones.html">Donaciones</a></li>
+        <li><a href="historias.html">Historias</a></li>
+        <li><a href="formularios.html">Formulario</a></li>
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <div class="cuenta-container">
+            <h2>Mi Cuenta</h2>
+            <p class="cuenta-intro">Iniciá sesión o creá tu cuenta para guardar tus mascotas favoritas</p>
+
+            <div class="cuenta-tabs">
+                <button class="tab activo" id="tab-login">Iniciar sesión</button>
+                <button class="tab" id="tab-registro">Crear cuenta</button>
+            </div>
+
+            <form class="form-cuenta" id="form-login">
+                <label>Email</label>
+                <input type="email" required class="input-cuenta">
+
+                <label>Contraseña</label>
+                <input type="password" required class="input-cuenta">
+
+                <button type="submit" class="boton-cuenta">Ingresar</button>
+
+                <p class="link-olvide"><a href="#">¿Olvidaste tu contraseña?</a></p>
+            </form>
+
+            <form class="form-cuenta oculto" id="form-registro">
+                <label>Nombre completo</label>
+                <input type="text" required class="input-cuenta">
+
+                <label>Email</label>
+                <input type="email" required class="input-cuenta">
+
+                <label>Contraseña</label>
+                <input type="password" required class="input-cuenta">
+
+                <label>Repetí la contraseña</label>
+                <input type="password" required class="input-cuenta">
+
+                <button type="submit" class="boton-cuenta">Crear cuenta</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-bloque">
+                <h4>Compañero Ideal 🐾</h4>
+                <p>Adopción responsable. Ayudanos a encontrar el hogar adecuado para estas mascotas.</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Contacto</h4>
+                <p>📧 sofia01.milano@gmail.com</p>
+                <p>📱 WhatsApp</p>
+            </div>
+
+            <div class="footer-bloque">
+                <h4>Seguinos</h4>
+                <p>📷 Instagram</p>
+                <p>📘 Facebook</p>
+                <p>🐦 Twitter</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© 2026 Compañero Ideal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<script>
+    const boton = document.getElementById('abrirMenu');
+    const nav = document.querySelector('nav');
+    const cerrar = document.getElementById('cerrarMenu');
+
+    if (boton && nav) {
+        boton.addEventListener('click', () => {
+            nav.classList.toggle('activo');
+        });
+    }
+
+    if (cerrar && nav) {
+        cerrar.addEventListener('click', () => {
+            nav.classList.remove('activo');
+        });
+    }
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegistro = document.getElementById('tab-registro');
+    const formLogin = document.getElementById('form-login');
+    const formRegistro = document.getElementById('form-registro');
+
+    tabLogin.addEventListener('click', () => {
+        tabLogin.classList.add('activo');
+        tabRegistro.classList.remove('activo');
+        formLogin.classList.remove('oculto');
+        formRegistro.classList.add('oculto');
+    });
+
+    tabRegistro.addEventListener('click', () => {
+        tabRegistro.classList.add('activo');
+        tabLogin.classList.remove('activo');
+        formRegistro.classList.remove('oculto');
+        formLogin.classList.add('oculto');
+    });
+
+    formLogin.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.location.href = 'perfil.html';
+    });
+
+    formRegistro.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.location.href = 'perfil.html';
+    });
+</script>
+</body>
+</html>
